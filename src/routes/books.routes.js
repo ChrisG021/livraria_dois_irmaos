@@ -1,11 +1,20 @@
 import * as services from "../services/books.services.js"
-export async function booksRoutes(app){
-    app.get("/",async (request)=>{
+export async function booksRoutes(app) {
+    app.get("/", async (request) => {
         return services.allBooks();
-        
-    })  
-    app.post("/",async (request,reply)=>{
-        const book =  services.createBook(request.body)
-        return reply.code(201).send(book)
-    })  
+    })
+    app.get("/:id", async (request) => {
+        return services.getBookById(request.params.id);
+    })
+    app.post("/", async (request, reply) => {
+        const book = services.createBook(request.body);
+        return reply.code(201).send(book);
+    })
+    app.put("/:id", async (request, reply) => {
+        const book = services.updateBook(request.params.id,request.body);
+        return reply.code(201).send(book);
+    })
+    app.delete("/:id", async (request, reply) => {
+        return services.deleteBook(request.params.id);
+    })
 }
