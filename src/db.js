@@ -17,6 +17,7 @@ CREATE TABLE IF NOT EXISTS Books (
 db.exec(`
 CREATE TABLE IF NOT EXISTS Users (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT ,
     email TEXT NOT NULL UNIQUE,
     hash_password TEXT NOT NULL
 );
@@ -35,5 +36,6 @@ CREATE TABLE IF NOT EXISTS Borrows (
     FOREIGN KEY (book_id) REFERENCES Books(id)
 );
 `);
+
 
 export default db

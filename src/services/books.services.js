@@ -1,50 +1,75 @@
-import * as repo from "../repo/books.repo.js"
+import { ErrorApp } from "../error.js";
+import * as repo from "../repo/books.repo.js";
+
 export function allBooks() {
     return repo.getAll();
 }
 
 export function getBookById(id) {
-    const book = repo.getById(id)
+    const book = repo.getById(Number(id));
+
     if (!book) {
-        return {
-            "error": "Livro nao encontrado"
-        }
+        return { error: "Livro não encontrado" };
     }
 
-    return book
+    return book;
 }
 
-export function createBook(data) {
-    const title = data.title?.trim();
-    const author = data.author?.trim();
-    const category = data.category?.trim();
-    const quantity = data.quantity;
+export function createBooks(data) {
+    const receivedArray = Array.isArray(data);
+    const books = receivedArray ? data : [data];
 
-    return repo.create(title, author, category, quantity != 0 ? quantity : 0)
+    const createdBooks = books.map((book) => {
+        const title = book.title?.trim();
+        const author = book.author?.trim();
+        const category = book.category?.trim();
+        const quantity = book.quantity ?? 0;
+
+        if (!title || !author || !category) {
+            throw new ErrorApp(400,
+                "Título, autor e categoria são obrigatórios"
+            );
+        }
+
+        if (!Number.isInteger(quantity) || quantity < 0) {
+            throw new ErrorApp(400,
+                "A quantidade deve ser um número inteiro maior ou igual a zero"
+            );
+        }
+
+        return repo.create(title, author, category, quantity);
+    });
+
+    return receivedArray ? createdBooks : createdBooks[0];
 }
 
 export function updateBook(id, data) {
+    const book = repo.getById(Number(id));
 
-    const book = getBookById(id);
-
-    if (!book) return {
-        "error": "Livro nao encontrado"
+    if (!book) {
+        return { error: "Livro não encontrado" };
     }
 
     const title = data.title?.trim();
     const author = data.author?.trim();
     const category = data.category?.trim();
-    const quantity = data.quantity;
+    const quantity = Number(data.quantity ?? 0);
 
+    if (!title || !author || !category) {
+        return { error: "Título, autor e categoria são obrigatórios" };
+    }
 
-    return repo.update(id, title, author, category, quantity != 0 ? quantity : 0)
+    if (!Number.isInteger(quantity) || quantity < 0) {
+        return { error: "A quantidade deve ser um inteiro não negativo" };
+    }
+
+    return repo.update(Number(id), title, author, category, quantity);
 }
 
 export function deleteBook(id) {
-    const book = repo.erase(id);
-    if (!book) {
-        return {
-            "error": "Livro nao encontrado"
-        }
+    const result = repo.erase(Number(id));
+
+    if (result.changes === 0) {
+        return { error: "Livro não encontrado" };
     }
 }
