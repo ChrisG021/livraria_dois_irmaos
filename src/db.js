@@ -27,7 +27,7 @@ db.exec(`
 CREATE TABLE IF NOT EXISTS Borrows (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     user_id INTEGER NOT NULL,
-    book_id INTEGER NOT NULL,
+    book_id INTEGER NOT NULL UNIQUE,
     borrowed_at INTEGER NOT NULL,
     returned_at INTEGER,
     returned INTEGER NOT NULL DEFAULT 0,

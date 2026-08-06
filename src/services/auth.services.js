@@ -33,5 +33,5 @@ export async function login(data) {
 
     if (!equal) throw new ErrorApp(400, "Credenciais inválidas");
 
-    return { email };
+    return { email, sub: user.id };
 }
