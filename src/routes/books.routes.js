@@ -7,12 +7,12 @@ export async function booksRoutes(app) {
         return services.getBookById(request.params.id);
     })
     app.post("/", async (request, reply) => {
-        const book = services.createBook(request.body);
-        return reply.code(201).send(book);
+        const result = services.createBooks(request.body);
+        return reply.code(201).send(result);
     })
     app.put("/:id", async (request, reply) => {
         const book = services.updateBook(request.params.id,request.body);
-        return reply.code(201).send(book);
+        return reply.code(202).send(book);
     })
     app.delete("/:id", async (request, reply) => {
         return services.deleteBook(request.params.id);
