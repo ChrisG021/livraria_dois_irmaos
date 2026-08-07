@@ -25,4 +25,13 @@ export default async function borrowsRoutes(app) {
         const userId = Number(request.user.sub);
         return reply.code(200).send(services.getBorrows(userId))
     })
+    app.get("/:id",{
+        onRequest:[app.authenticate]
+    },async(request,reply)=>{
+        const userId = Number(request.user.sub);
+        return reply.code(200).send(services.getById(userId,request.params.id))
+    })
+    app.put("/return/:id",{onRequest:[app.authenticate]},async(request,reply)=>{
+        return reply.code(202).send(services.finishBorrow(request.params.id))
+    })
 }
